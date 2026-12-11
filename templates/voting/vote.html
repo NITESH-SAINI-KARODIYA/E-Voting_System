@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Vote — {{ election.title }}</h2>
+<form method="post">
+  {% csrf_token %}
+  {% for c in candidates %}
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="candidate" id="c{{ c.id }}" value="{{ c.id }}">
+      <label class="form-check-label" for="c{{ c.id }}">{{ c.name }}</label>
+    </div>
+  {% endfor %}
+  <button class="btn btn-success mt-3">Submit Vote</button>
+</form>
+{% endblock %}
